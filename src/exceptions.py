@@ -33,5 +33,9 @@ class NotFittedError(WorldCupPredictorError):
     """Raised when Scaler or Model is used before fitting/training."""
 
 
+class FeatureComputationError(WorldCupPredictorError):
+    """Raised when feature computation fails for a team or matchup."""
+
+
 class NoTrainingDataError(WorldCupPredictorError):
     """Raised when no finished matches are available for training."""
