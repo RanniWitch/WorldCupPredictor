@@ -315,6 +315,30 @@ function EventCard({ event, budget, isNew }: { event: ArbitrageEvent; budget: nu
         </div>
       </div>
 
+      {/* Potential Returns - shows for all events */}
+      <div className="arb-event__returns">
+        <div className="arb-event__returns-title">Potential Returns (${budget.toFixed(0)} bet)</div>
+        <div className="arb-event__returns-grid">
+          <div className="arb-event__return-item">
+            <span className="arb-event__return-label">If {event.home_team} wins</span>
+            <span className="arb-event__return-value">${(budget * event.best_odds.home.price).toFixed(2)}</span>
+            <span className="arb-event__return-profit">+${(budget * (event.best_odds.home.price - 1)).toFixed(2)} profit</span>
+          </div>
+          {event.best_odds.draw && (
+            <div className="arb-event__return-item">
+              <span className="arb-event__return-label">If Draw</span>
+              <span className="arb-event__return-value">${(budget * event.best_odds.draw.price).toFixed(2)}</span>
+              <span className="arb-event__return-profit">+${(budget * (event.best_odds.draw.price - 1)).toFixed(2)} profit</span>
+            </div>
+          )}
+          <div className="arb-event__return-item">
+            <span className="arb-event__return-label">If {event.away_team} wins</span>
+            <span className="arb-event__return-value">${(budget * event.best_odds.away.price).toFixed(2)}</span>
+            <span className="arb-event__return-profit">+${(budget * (event.best_odds.away.price - 1)).toFixed(2)} profit</span>
+          </div>
+        </div>
+      </div>
+
       {event.is_arbitrage && event.stakes && (
         <div className="arb-event__stakes">
           <div className="arb-event__stakes-title">Optimal Stakes (${budget.toFixed(0)} budget)</div>

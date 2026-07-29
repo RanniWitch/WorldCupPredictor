@@ -1,0 +1,76 @@
+.cfb-predictions-view {
+  padding: 1rem;
+}
+
+/* Selectors Row */
+.cfb-predictions-view .selectors-row {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  align-items: center;
+}
+
+.cfb-predictions-view .selector {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.cfb-predictions-view .selector-label {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: #555;
+}
+
+.cfb-predictions-view .selector select {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid #e0e0e0;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  background: #fff;
+  color: #333;
+  cursor: pointer;
+}
+
+.cfb-predictions-view .selector select:focus {
+  outline: none;
+  border-color: #1a73e8;
+  box-shadow: 0 0 0 2px rgba(26, 115, 232, 0.15);
+}
+
+/* Predictions Grid */
+.cfb-predictions-view .predictions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Loading Spinner */
+.cfb-predictions-view .loading-spinner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  font-size: 1.1rem;
+  color: #666;
+}
+
+/* Error Message */
+.cfb-predictions-view .error-message {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  font-size: 1rem;
+  color: #d32f2f;
+}
+
+/* No Games Message */
+.cfb-predictions-view .no-games {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 200px;
+  font-size: 1rem;
+  color: #666;
+}

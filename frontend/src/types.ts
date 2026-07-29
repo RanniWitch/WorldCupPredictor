@@ -131,3 +131,25 @@ export interface SportsResponse {
   active: SportItem[];
   inactive: SportItem[];
 }
+
+// College Football Prediction Types
+export interface CFBPrediction {
+  home_team: string;
+  away_team: string;
+  game_date: string;
+  home_win_prob: number;
+  away_win_prob: number;
+  predicted_spread: number;
+  predicted_total: number;
+  over_40_5_prob: number;
+  over_50_5_prob: number;
+  over_60_5_prob: number;
+  predicted_home_first_half: number;
+  predicted_away_first_half: number;
+  predicted_home_second_half: number;
+  predicted_away_second_half: number;
+}
+
+export interface CFBPredictionsResponse {
+  predictions: CFBPrediction[];
+}

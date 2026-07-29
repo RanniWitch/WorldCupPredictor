@@ -81,12 +81,27 @@ class CFBDataPipeline:
 
         records = []
         for game in games:
+            home_name = game.get("home_team", "")
+            away_name = game.get("away_team", "")
+
+            # Normalize team names to canonical IDs
+            home_id = normalize_team_name(home_name) if home_name else None
+            away_id = normalize_team_name(away_name) if away_name else None
+
+            # Extract game_date - handle ISO datetime strings from the API
+            raw_date = game.get("game_date", "")
+            if raw_date and "T" in str(raw_date):
+                # API returns "2024-09-07T00:00:00.000Z" format
+                game_date = str(raw_date).split("T")[0]
+            else:
+                game_date = str(raw_date) if raw_date else ""
+
             record = {
-                "home_team_id": game.get("home_team", ""),
-                "away_team_id": game.get("away_team", ""),
+                "home_team_id": home_id,
+                "away_team_id": away_id,
                 "home_score": game.get("home_score"),
                 "away_score": game.get("away_score"),
-                "game_date": game.get("game_date", ""),
+                "game_date": game_date,
                 "week": game.get("week"),
                 "season": season,
                 "home_conference": game.get("home_conference", ""),

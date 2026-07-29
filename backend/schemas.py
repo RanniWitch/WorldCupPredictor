@@ -93,3 +93,28 @@ class KnockoutResponse(BaseModel):
     """Response model for the /api/knockout endpoint."""
 
     rounds: list[KnockoutRound]
+
+
+class CFBPrediction(BaseModel):
+    """A single college football game prediction with probabilities and score projections."""
+
+    home_team: str
+    away_team: str
+    game_date: str
+    home_win_prob: float
+    away_win_prob: float
+    predicted_spread: float
+    predicted_total: float
+    over_40_5_prob: float
+    over_50_5_prob: float
+    over_60_5_prob: float
+    predicted_home_first_half: float
+    predicted_away_first_half: float
+    predicted_home_second_half: float
+    predicted_away_second_half: float
+
+
+class CFBPredictionsResponse(BaseModel):
+    """Response model for the /api/cfb/predictions endpoint."""
+
+    predictions: list[CFBPrediction]

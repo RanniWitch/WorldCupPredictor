@@ -11,6 +11,7 @@ from backend.routes.groups import router as groups_router
 from backend.routes.knockout import router as knockout_router
 from backend.routes.predictions import router as predictions_router
 from backend.routes.arbitrage import router as arbitrage_router
+from backend.routes.cfb import router as cfb_router
 
 # Configure logging so errors show up in the console
 logging.basicConfig(level=logging.INFO)
@@ -41,3 +42,4 @@ app.include_router(groups_router)
 app.include_router(knockout_router)
 app.include_router(predictions_router)
 app.include_router(arbitrage_router)
+app.include_router(cfb_router)

@@ -1,6 +1,7 @@
 .arb-scanner {
   max-width: 900px;
   margin: 0 auto;
+  color: #1f2937;
 }
 
 .arb-scanner__header {
@@ -47,6 +48,7 @@
   border-radius: 8px;
   font-size: 0.95rem;
   background: #fff;
+  color: #333;
   cursor: pointer;
 }
 
@@ -156,6 +158,7 @@
   border: 1px solid #e5e7eb;
   border-radius: 12px;
   padding: 16px;
+  color: #1f2937;
   transition: box-shadow 0.2s;
 }
 
@@ -260,6 +263,59 @@
   color: #2563eb;
 }
 
+/* Potential Returns section */
+.arb-event__returns {
+  margin-top: 12px;
+  padding: 12px;
+  background: #f0f4ff;
+  border-radius: 8px;
+  border: 1px solid #c7d2fe;
+}
+
+.arb-event__returns-title {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #1e3a5f;
+  margin-bottom: 8px;
+}
+
+.arb-event__returns-grid {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.arb-event__return-item {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  flex: 1;
+  min-width: 120px;
+  text-align: center;
+  padding: 8px;
+  background: #fff;
+  border-radius: 6px;
+  border: 1px solid #e0e7ff;
+}
+
+.arb-event__return-label {
+  font-size: 0.75rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.arb-event__return-value {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1f2937;
+}
+
+.arb-event__return-profit {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #059669;
+}
+
 /* Stakes section (arb only) */
 .arb-event__stakes {
   margin-top: 12px;
@@ -289,6 +345,7 @@
   flex: 1;
   min-width: 80px;
   font-size: 0.85rem;
+  color: #1f2937;
 }
 
 .arb-event__stake-item strong {
@@ -341,6 +398,7 @@
 .arb-event__table td {
   padding: 8px;
   border-bottom: 1px solid #f3f4f6;
+  color: #1f2937;
 }
 
 .arb-event__best {
@@ -376,6 +434,8 @@
   border: 1px solid #d1d5db;
   border-radius: 8px;
   font-size: 0.95rem;
+  background: #fff;
+  color: #333;
   width: 100%;
   max-width: 120px;
 }

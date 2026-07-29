@@ -1,6 +1,6 @@
 # World Cup 2026 Predictor
 
-A machine learning system that predicts FIFA World Cup 2026 match outcomes using XGBoost trained on 5,600+ recent international football matches. The project produces three-way predictions (home win, draw, away win), predicted scorelines, and over/under probabilities. It includes a command-line interface for quick predictions, a prediction accuracy tracker, and a full-stack web dashboard.
+A machine learning system that predicts FIFA World Cup 2026 match outcomes using XGBoost trained on 5,600+ recent international football matches, plus college football (CFB) predictions using a multi-level model. The project produces three-way predictions (home win, draw, away win), predicted scorelines, over/under probabilities, an arbitrage betting scanner, and a full-stack web dashboard supporting both soccer and college football.
 
 ## Overview
 
@@ -18,16 +18,31 @@ WorldCupPredictor/
 │   ├── goals_model.py      # Poisson model for scoreline predictions
 │   ├── model.py            # XGBoost 3-class classifier
 │   ├── predictor.py        # Pipeline orchestrator
-│   └── scaler.py           # Feature scaling
+│   ├── scaler.py           # Feature scaling
+│   └── cfb/                # College football prediction engine
+│       ├── predictor.py    # CFB pipeline orchestrator
+│       ├── api_client.py   # CollegeFootballData.com API client
+│       ├── feature_engine.py  # CFB team features and Elo ratings
+│       ├── outcome_model.py   # Win/loss probability model
+│       ├── spread_model.py    # Spread and total predictions
+│       ├── scoring_model.py   # Half-by-half score predictions
+│       └── data_pipeline.py   # CFB data loading and validation
 ├── backend/                # FastAPI REST API
 │   ├── main.py             # Application entry point with CORS config
-│   ├── routes/             # Endpoint handlers (groups, predictions, knockout)
+│   ├── routes/             # Endpoint handlers (groups, predictions, knockout, cfb, arbitrage)
 │   ├── schemas.py          # Pydantic response models
-│   ├── services.py         # Business logic, caching, and data transformation
+│   ├── services.py         # Soccer business logic, caching, and data transformation
+│   ├── services_cfb.py     # CFB prediction service with caching
+│   ├── services_arbitrage.py  # Arbitrage scanning service
 │   └── error_handling.py   # Exception-to-HTTP mapping
 ├── frontend/               # React + Vite + TypeScript SPA
 │   └── src/
-│       ├── components/     # UI components (GroupStageView, KnockoutBracketView, etc.)
+│       ├── components/     # UI components
+│       │   ├── GroupStageView.tsx        # World Cup group standings
+│       │   ├── KnockoutBracketView.tsx   # Tournament bracket
+│       │   ├── ArbitrageScanner.tsx      # Arb scanner with potential returns
+│       │   ├── CFBPredictionsView.tsx    # College football predictions
+│       │   └── CFBPredictionCard.tsx     # Individual CFB game card
 │       ├── api.ts          # Frontend API client
 │       └── types.ts        # TypeScript interfaces
 ├── data/                   # Training data and tracking
@@ -109,6 +124,8 @@ This prevents stale roster data from polluting predictions while still capturing
 
 ### External Services
 - **football-data.org API v4** - Live match data, standings, and team information
+- **CollegeFootballData.com API** - College football game data and statistics
+- **The Odds API** - Live betting odds from multiple bookmakers for arbitrage scanning
 
 ## Dependencies
 
@@ -161,7 +178,13 @@ pip install -e .
 3. Create a `.env` file in the project root:
 ```
 FOOTBALL_DATA_API_KEY=your_api_key_here
+CFB_API_KEY=your_cfb_api_key_here
+ODDS_API_KEY=your_odds_api_key_here
 ```
+
+- `FOOTBALL_DATA_API_KEY` - Get from https://www.football-data.org/ (free tier)
+- `CFB_API_KEY` - Get from https://collegefootballdata.com/ (for CFB predictions)
+- `ODDS_API_KEY` - Get from https://the-odds-api.com/ (for arbitrage scanner)
 
 4. Install frontend dependencies:
 ```bash
@@ -218,9 +241,31 @@ cd frontend
 npm run dev
 ```
 
-Open http://localhost:5173 in your browser. The dashboard provides two views:
+Open http://localhost:5173 in your browser. The dashboard provides:
+
+**Sport Selector** (top-level navigation):
+- **Soccer / World Cup** - All soccer prediction features
+- **College Football** - CFB game predictions
+
+**Soccer views:**
 - **Group Stage** - All 12 groups with team listings and match predictions
 - **Knockout Bracket** - Tournament bracket from Round of 32 through the Final
+- **Hedge Calculator** - Hedge bet calculations
+- **Arb Scanner** - Live arbitrage scanning across bookmakers with potential returns
+
+**College Football view:**
+- Season (2020-2025) and week (1-16) selectors
+- Win probabilities with visual bar
+- Predicted spread and total with over/under probabilities (40.5, 50.5, 60.5)
+- Half-by-half score predictions
+
+**Arbitrage Scanner features:**
+- Scans odds across multiple bookmakers for any sport
+- Shows best available odds for each outcome
+- Calculates potential returns based on your budget
+- Identifies true arbitrage opportunities with guaranteed profit calculations
+- Watch mode for auto-refreshing every 60 seconds
+- Quick scan across all popular sports
 
 ### Running Tests
 

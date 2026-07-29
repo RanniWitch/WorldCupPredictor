@@ -159,14 +159,14 @@ class CFBAPIClient:
         results = []
         for game in all_games:
             results.append({
-                "home_team": game.get("home_team"),
-                "away_team": game.get("away_team"),
-                "home_score": game.get("home_points"),
-                "away_score": game.get("away_points"),
-                "game_date": game.get("start_date", ""),
+                "home_team": game.get("homeTeam"),
+                "away_team": game.get("awayTeam"),
+                "home_score": game.get("homePoints"),
+                "away_score": game.get("awayPoints"),
+                "game_date": game.get("startDate", ""),
                 "week": game.get("week"),
-                "home_conference": game.get("home_conference"),
-                "away_conference": game.get("away_conference"),
+                "home_conference": game.get("homeConference"),
+                "away_conference": game.get("awayConference"),
             })
 
         return results

@@ -1,4 +1,4 @@
-import type { GroupsResponse, PredictionsResponse, KnockoutResponse, ArbitrageResponse, SportsResponse } from "./types";
+import type { GroupsResponse, PredictionsResponse, KnockoutResponse, ArbitrageResponse, SportsResponse, CFBPredictionsResponse } from "./types";
 
 const API_BASE = import.meta.env.VITE_API_BASE || "http://localhost:8000";
 
@@ -47,6 +47,14 @@ export async function fetchQuickScan(markets: string = "h2h"): Promise<Arbitrage
   const response = await fetch(`${API_BASE}/api/arbitrage/quick-scan?markets=${encodeURIComponent(markets)}`);
   if (!response.ok) {
     throw new Error(`Failed to run quick scan: ${response.status}`);
+  }
+  return response.json();
+}
+
+export async function fetchCFBPredictions(season: number, week: number): Promise<CFBPredictionsResponse> {
+  const response = await fetch(`${API_BASE}/api/cfb/predictions?season=${season}&week=${week}`);
+  if (!response.ok) {
+    throw new Error(`Failed to fetch CFB predictions: ${response.status}`);
   }
   return response.json();
 }
